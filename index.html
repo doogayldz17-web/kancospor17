@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanço Spor | VIP Official Web Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE PREMIUM CYBER THEME --- */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.6);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --neon-teal: #00f2fe;
+            --neon-purple: #9d4edd;
+            --neon-gold: #fbbf24;
+            --neon-red: #f43f5e;
+            --neon-green: #10b981;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(157, 78, 221, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 242, 254, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px auto;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111827;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--neon-teal);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 242, 254, 0.15);
+            overflow: hidden;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--neon-teal);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* --- MODERN NAVIGATION --- */
+        nav {
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 6px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 26px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 14px;
+        }
+
+        nav button.active, nav button:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.1);
+        }
+
+        /* --- CONTAINER & TAB SYSTEM --- */
+        .container { 
+            width: 100%; 
+            max-width: 1000px; 
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+            animation: smoothness 0.4s ease-out;
+        }
+
+        @keyframes smoothness {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PREMIUM CARD PATTERN --- */
+        .premium-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- KADRO SEKMESİ --- */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .player-card {
+            position: relative;
+            padding: 25px;
+        }
+
+        .player-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            border-radius: 4px 0 0 4px;
+            background: linear-gradient(to bottom, var(--neon-teal), var(--neon-purple));
+        }
+        .player-card.gk::before { background: linear-gradient(to bottom, var(--neon-gold), #d97706); }
+
+        .player-name { font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .player-role { font-size: 0.75rem; color: var(--neon-teal); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-top: 2px; }
+        .player-card.gk .player-role { color: var(--neon-gold); }
+        
+        .player-motto {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.88rem;
+            color: #d1d5db;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* --- PROFİLLER SEKMESİ --- */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .image-area {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            background: #111827;
+        }
+
+        .image-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .role-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(11, 15, 25, 0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .details-area { padding: 25px; }
+        .details-area h2 { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 15px; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.03); padding-bottom: 8px; }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+        .info-val { font-size: 0.9rem; font-weight: 600; color: #f3f4f6; }
+        .info-val.team { color: var(--neon-gold); }
+
+        /* --- YÖNETİM --- */
+        .management-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: center; }
+        .m-avatar { width: 80px; height: 80px; border-radius: 24px; margin: 0 auto 15px auto; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        .m-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .badge { padding: 6px 16px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-top: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .president-badge { background: rgba(251, 191, 36, 0.1); color: var(--neon-gold); border: 1px solid rgba(251, 191, 36, 0.2); }
+        .developer-badge { background: rgba(0, 242, 254, 0.1); color: var(--neon-teal); border: 1px solid rgba(0, 242, 254, 0.2); }
+
+        /* --- TAKTİK TAHTASI --- */
+        .tactical-board {
+            width: 100%; aspect-ratio: 3 / 4; max-width: 460px; margin: 0 auto;
+            background-color: #051916; border: 2px solid rgba(255, 255, 255, 0.08); border-radius: 32px; position: relative; overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+        .field-line { position: absolute; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .center-line { top: 50%; width: 100%; }
+        .center-circle { top: 50%; left: 50%; width: 100px; height: 100px; border-radius: 50%; transform: translate(-50%, -50%); }
+        .penalty-area-top { top: 0; left: 50%; width: 62%; height: 18%; border-top: none; transform: translateX(-50%); }
+        .penalty-area-bottom { bottom: 0; left: 50%; width: 62%; height: 18%; border-bottom: none; transform: translateX(-50%); }
+        
+        .field-player { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); }
+        .player-dot { width: 38px; height: 38px; background: #111827; color: var(--neon-teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 1.5px solid var(--neon-teal); font-size: 0.9rem; }
+        .player-dot.gk-dot { color: var(--neon-gold); border-color: var(--neon-gold); }
+        .player-label { background: rgba(11,15,25,0.9); color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 0.65rem; margin-top: 5px; white-space: nowrap; font-weight: 700; border: 1px solid rgba(255,255,255,0.05); }
+        
+        .pos-gk { bottom: 5%; left: 50%; }
+        .pos-def-left { bottom: 22%; left: 24%; }  
+        .pos-stoper { bottom: 20%; left: 50%; }     
+        .pos-def-right { bottom: 22%; left: 76%; } 
+        .pos-mid-left { top: 46%; left: 32%; }     
+        .pos-mid-right { top: 46%; left: 68%; }    
+        .pos-striker { top: 20%; left: 50%; }      
+
+        /* --- MAÇ MERKEZİ VE YENİ PREMIUM PANEL --- */
+        .match-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Yeni Siber İstatistik Dashboard Tasarımı */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-node {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-node::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.05);
+        }
+
+        .stat-node.win-node::after { background: var(--neon-green); }
+        .stat-node.goal-node::after { background: var(--neon-gold); }
+
+        .stat-node .value { 
+            font-size: 2rem; 
+            font-weight: 800; 
+            color: #fff; 
+            line-height: 1; 
+            margin-bottom: 6px; 
+        }
+        .stat-node .caption { 
+            font-size: 0.7rem; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            font-weight: 700;
+        }
+
+        .stat-node.win-node .value { color: var(--neon-green); }
+        .stat-node.goal-node .value { color: var(--neon-gold); }
+
+        /* Sıradaki Maç Kartı */
+        .match-center-card {
+            text-align: center;
+            padding: 35px;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.6), rgba(157, 78, 221, 0.05));
+        }
+        .match-center-card h3 { color: var(--neon-teal); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;}
+        .match-vs { font-weight: 800; font-size: 1.6rem; color: #fff; margin-bottom: 12px; }
+        .match-meta { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
+
+        /* Gelişmiş Siber Tablo Konteyneri */
+        .dashboard-table-wrapper {
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        .dashboard-table th {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 18px 24px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.7rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            color: #e5e7eb;
+            font-weight: 600;
+        }
+
+        .dashboard-table tr:last-child td { border-bottom: none; }
+        .dashboard-table tr:hover td { background: rgba(255, 255, 255, 0.01); }
+
+        /* Skor ve Sonuç Hücreleri */
+        .score-cell { font-weight: 700; color: #fff; }
+        
+        .status-pill {
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+        .status-pill.w { background: rgba(16, 185, 129, 0.1); color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .status-pill.d { background: rgba(251, 191, 36, 0.1); color: var(--neon-gold); border: 1px solid rgba(251, 191, 36, 0.2); }
+        .status-pill.l { background: rgba(244, 63, 94, 0.1); color: var(--neon-red); border: 1px solid rgba(244, 63, 94, 0.2); }
+
+        footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.75rem; margin-top: 60px; border-top: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            KS
+            <img src="https://i.ibb.co/fz99LNQb/logo.png.png" alt="Logo" class="logo-img">
+        </div>
+        <h1>KANÇO SPOR</h1>
+        <p>VIP Official Web Portal</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="openTab('kadro', this)">Kadro</button>
+        <button class="nav-btn" onclick="openTab('profiller', this)">Oyuncu Künyeleri</button>
+        <button class="nav-btn" onclick="openTab('yonetim', this)">Yönetim</button>
+        <button class="nav-btn" onclick="openTab('taktik', this)">Taktik</button>
+        <button class="nav-btn" onclick="openTab('mac-merkezi', this)">Maç Merkezi</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. BÖLME: KADRO -->
+        <div id="kadro" class="tab-content active-tab">
+            <div class="player-grid">
+                <div class="premium-card player-card gk">
+                    <div class="player-name">Mert</div><div class="player-role">Kaleci</div>
+                    <div class="player-motto">O kaledeyken rakibin şut çekmesi sadece bir formalitetir. Çelikten bir duvar, Kanço'nun son umut kırcısı!</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Doğaç</div><div class="player-role">Stoper / Defans</div>
+                    <div class="player-motto">Geçilmez armada! Sahaya aklını ve canını koyan, rakip forvetlerin kabusu, defansın lüks sigortası.</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Bedo</div><div class="player-role">Defans</div>
+                    <div class="player-motto">Sağlam basar, geçit vermez! Koridorları rakibe kapatan, her müdahalesiyle takımı ayağa kaldıran savaşçı.</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Burak</div><div class="player-role">Defans</div>
+                    <div class="player-motto">Sessiz suikastçı. Rakibin en tehlikeli atağını tek hamleyle bitiren, soğukkanlı ve kusursuz savunma bakanı!</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Anıl</div><div class="player-role">Orta Saha</div>
+                    <div class="player-motto">Sahanın beyni, oyunun mimarı. Onun ayağına top değdiğinde oyunun kaderi ve yönü yeniden çizilir!</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Yiğit</div><div class="player-role">Orta Saha</div>
+                    <div class="player-motto">Bitmeyen enerji, durdurulamaz dinamizm! Presiyle basmadık yer bırakmayan, orta sahanın dinamosu.</div>
+                </div>
+                <div class="premium-card player-card">
+                    <div class="player-name">Bünyamin</div><div class="player-role">Forvet</div>
+                    <div class="player-motto">Son vuruşların efendisi! Kaleciyle karşı karşıya kaldığı an tabela çoktan değişmiş demektir.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. BÖLME: OYUNCU KÜNYELERİ -->
+        <div id="profiller" class="tab-content">
+            <div class="profiles-grid">
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="mert jpg.jpeg" alt="Mert">
+                        <span class="role-badge">Kaleci</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Mert</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">1 Eylül 2010</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="dogac jpg.jpeg" alt="Doğaç">
+                        <span class="role-badge">Stoper</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Doğaç</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">13 Temmuz 2009</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="bedo jpg.jpeg" alt="Bedo">
+                        <span class="role-badge">Defans</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Bedo</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">23 Ocak 2008</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="burak jpg.jpeg" alt="Burak">
+                        <span class="role-badge">Defans</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Burak</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">05 Ocak 2008</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="anil jpg.jpeg" alt="Anıl">
+                        <span class="role-badge">Orta Saha</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Anıl</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">13 Ağustos 2009</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="yigit jpg.jpeg" alt="Yiğit">
+                        <span class="role-badge">Orta Saha</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Yiğit</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">23 Temmuz 2009</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="image-area">
+                        <img src="bünyamin jpg.jpeg" alt="Bünyamin">
+                        <span class="role-badge">Forvet</span>
+                    </div>
+                    <div class="details-area">
+                        <h2>Bünyamin</h2>
+                        <div class="info-row"><span class="info-label">Doğum Tarihi</span><span class="info-val">25 Nisan 2008</span></div>
+                        <div class="info-row"><span class="info-label">Oynadığı Takım</span><span class="info-val team">Kanço Spor</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BÖLME: YÖNETİM -->
+        <div id="yonetim" class="tab-content">
+            <div class="management-grid">
+                <div class="premium-card">
+                    <div class="m-avatar"><img src="anil jpg.jpeg" alt="Anıl"></div>
+                    <h2>Anıl Sarı</h2><div class="badge president-badge">Başkan</div>
+                </div>
+                <div class="premium-card">
+                    <div class="m-avatar"><img src="dogac jpg.jpeg" alt="Doğaç"></div>
+                    <h2>Doğaç Yıldız</h2><div class="badge developer-badge">Developer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. BÖLME: TAKTİK -->
+        <div id="taktik" class="tab-content">
+            <div class="tactical-board">
+                <div class="field-line center-line"></div>
+                <div class="field-line center-circle"></div>
+                <div class="field-line penalty-area-top"></div>
+                <div class="field-line penalty-area-bottom"></div>
+                <div class="field-player pos-gk"><div class="player-dot gk-dot">M</div><div class="player-label">Mert</div></div>
+                <div class="field-player pos-def-left"><div class="player-dot">B</div><div class="player-label">Bedo</div></div>
+                <div class="field-player pos-stoper"><div class="player-dot">D</div><div class="player-label">Doğaç</div></div>
+                <div class="field-player pos-def-right"><div class="player-dot">B</div><div class="player-label">Burak</div></div>
+                <div class="field-player pos-mid-left"><div class="player-dot">A</div><div class="player-label">Anıl</div></div>
+                <div class="field-player pos-mid-right"><div class="player-dot">Y</div><div class="player-label">Yiğit</div></div>
+                <div class="field-player pos-striker"><div class="player-dot">B</div><div class="player-label">Bünyamin</div></div>
+            </div>
+        </div>
+
+        <!-- 5. BÖLME: MAÇ MERKEZİ (DASHBOARD) -->
+        <div id="mac-merkezi" class="tab-content">
+            <div class="match-layout">
+                
+                <!-- Genel İstatistik Kartları -->
+                <div class="stats-dashboard">
+                    <div class="stat-node">
+                        <div class="value">1</div>
+                        <div class="caption">Oynanan Maç</div>
+                    </div>
+                    <div class="stat-node win-node">
+                        <div class="value">1</div>
+                        <div class="caption">Galibiyet</div>
+                    </div>
+                    <div class="stat-node">
+                        <div class="value">0</div>
+                        <div class="caption">Beraberlik</div>
+                    </div>
+                    <div class="stat-node">
+                        <div class="value">0</div>
+                        <div class="caption">Mağlubiyet</div>
+                    </div>
+                    <div class="stat-node goal-node">
+                        <div class="value">9</div>
+                        <div class="caption">Toplam Gol</div>
+                    </div>
+                </div>
+
+                <!-- Sıradaki Maç Paneli -->
+                <div class="premium-card match-center-card">
+                    <h3>Sıradaki Karşılaşma</h3>
+                    <div class="match-vs">Kanço Spor &times; Semt Gücü FC</div>
+                    <div class="match-meta">📅 Cuma - 22:00 &bull; 📍 Merkez Tesisleri</div>
+                </div>
+
+                <!-- Son Maçların Detay Tablosu -->
+                <div class="dashboard-table-wrapper">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rakip Takım</th>
+                                <th>Skor</th>
+                                <th>Atılan Gol</th>
+                                <th>Durum</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kuzey Yıldızı FC</td>
+                                <td class="score-cell">9 - 4</td>
+                                <td>9</td>
+                                <td><span class="status-pill w">Galibiyet</span></td>
+                                <td style="color: var(--text-muted);">14.06.2026</td>
+                            </tr>                           
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Kanço Spor Portal | Designed by Doğaç Yıldız</p>
+    </footer>
+
+    <script>
+        function openTab(tabId, buttonElement) {
+            var contents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < contents.length; i++) { 
+                contents[i].classList.remove("active-tab"); 
+            }
+            var buttons = document.getElementsByClassName("nav-btn");
+            for (var i = 0; i < buttons.length; i++) { 
+                buttons[i].classList.remove("active"); 
+            }
+            document.getElementById(tabId).classList.add("active-tab");
+            buttonElement.classList.add("active");
+        }
+    </script>
+</body>
+</html>
